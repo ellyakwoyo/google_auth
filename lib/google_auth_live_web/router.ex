@@ -20,11 +20,11 @@ defmodule GoogleAuthLiveWeb.Router do
     get "/", PageController, :home
   end
 
-  scope "/auth", GoogleAuthApiWeb do
+  scope "/api/v1/auth", GoogleAuthApiWeb do
   pipe_through :api
 
-  get "/auth/google", AuthController, :request
-  get "/auth/google/callback", AuthController, :callback
+  get "/google", AuthController, :request
+  get "/google/callback", AuthController, :callback
 end
 
   # Other scopes may use custom stacks.
